@@ -1,0 +1,30 @@
+name: Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bundle Three.js with the game
+        run: |
+          npm pack three@0.149.0
+          tar xzf three-0.149.0.tgz
+          mkdir site
+          cp index.html game.js package/build/three.min.js site/
+          cp package/LICENSE site/THREE_LICENSE.txt
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: d
+        uses: actions/deploy-pages@v4
