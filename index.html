@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Gear Sadak</title><style>
+html,body{margin:0;height:100%;overflow:hidden;background:#000;font:600 16px system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none}
+canvas{display:block;touch-action:none}
+button{position:fixed;border:2px solid #fff8;border-radius:14px;background:#1c2227cc;color:#fff;font:inherit;width:82px;height:82px;touch-action:none}
+button.on{background:#e8a317}
+#l{left:calc(16px + env(safe-area-inset-left));bottom:16px}#r{left:calc(110px + env(safe-area-inset-left));bottom:16px}
+#a{right:calc(16px + env(safe-area-inset-right));bottom:16px;height:120px}#b{right:calc(110px + env(safe-area-inset-right));bottom:16px}
+#cam{right:16px;top:12px;width:150px;height:46px}#kmh{position:fixed;left:16px;top:14px;font-size:24px;text-shadow:0 1px 4px #000}
+#rot{display:none;position:fixed;inset:0;background:#000;z-index:9;place-items:center}
+@media(orientation:portrait){#rot{display:grid}}
+</style></head><body>
+<div id="kmh"></div><button id="cam">Follow view</button>
+<button id="l">Left</button><button id="r">Right</button><button id="b">Brake</button><button id="a">Gas</button>
+<div id="rot">Turn your phone sideways</div>
+<script src="three.min.js"></script><script src="game.js"></script></body></html>
